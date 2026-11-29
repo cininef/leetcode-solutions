@@ -37,7 +37,12 @@ class Solution:
         #while不成立 说明cur这时候none
         prev.next = cur
         return dummy.next  
-
+'''q1.why dummy
+如果 head 可能会变，就用 dummy。
+判断方法：问 2 个问题
+1.答案的第一个节点，可能不是原来的 head 吗？（head 被删掉了，或者被换到了后面）
+2.我会对第一个节点做"改它前一个的 next"这种操作吗？
+'''
 
 
         
