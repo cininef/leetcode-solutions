@@ -21,8 +21,10 @@ class Solution:
         prev = dummy
         while cur:
             #means cur is the end of the linkedlist
+            #no need for further swapping, already reach the end
             if cur.next == None:   
-                break
+                prev.next = cur
+                return dummy.next
             else:
                 #nxt is either None/has element
                 nxt = cur.next.next
@@ -34,8 +36,8 @@ class Solution:
                 prev.next = n2
                 prev = n1
                 cur = nxt
-        #如果cur已经none了 要及时把prev的最后设置好
-        prev.next = cur
+        #while不成立 说明cur这时候none
+        prev.next = None
         return dummy.next  
 
 
