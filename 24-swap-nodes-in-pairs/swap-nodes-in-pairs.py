@@ -10,10 +10,10 @@ class Solution:
             return head
         # 2 in a pair
         cur = head
-        def swap(n1,n2):
+        def swap(n1,n2,prev):
             n2.next = n1
             #n.next should be nxt
-            #n1.next = nxt
+            prev.next = n2
         #首先 每一次 自己swap好之后 还要知道上一个的last element改成自己的头
         #initialize a dummy node as the previous last one
         #如果head节点可能会变 一定要用dummy
@@ -23,21 +23,19 @@ class Solution:
             #means cur is the end of the linkedlist
             #no need for further swapping, already reach the end
             if cur.next == None:   
-                prev.next = cur
-                return dummy.next
+                break
             else:
                 #nxt is either None/has element
                 nxt = cur.next.next
                 #cur,cur.next can't be none
                 n1,n2 = cur,cur.next
-                swap(n1,n2)
+                swap(n1,n2,prev)
                 # n2 n1
                 #cur.next 还没变成
-                prev.next = n2
                 prev = n1
                 cur = nxt
         #while不成立 说明cur这时候none
-        prev.next = None
+        prev.next = cur
         return dummy.next  
 
 
