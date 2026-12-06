@@ -4,6 +4,12 @@
 #         self.val = val
 #         self.next = next
 class Solution:
+    '''思路
+    1.先从基础的l,r 头尾换linkedlist开始 把k内的给换好
+    2.换之后 两组[l1,r1] [l2,r2] l1.next = r2
+    3.怎么k个k个取 while里面每次取了现在的k个 记得返回l1下一个要用
+    
+    '''
     def reverseKGroup(self, head: ListNode | None, k: int) -> ListNode | None:
         #非常明显 还是lp [l,,,,,r=l+k-1] rn
         #step1: define好 l,r段的swap最简单的交换操作
@@ -24,29 +30,32 @@ class Solution:
 
         dummy = ListNode(0,head)
         #l,r = None, None
-        cur,lp,r = dummy,dummy,None
+        cur,lp,l = dummy,dummy,head
         #i作为一个counter 记录layer和k相关的 类似92
         i = 0
         m = 0
+        #i = m*k+余数
         #分析 一个组的共性 i=1,2,...k; (i-1)//k=mod
         while cur:
+            nxt = cur.next
+            #find the right boundary
             if i == (m+1)*k:
-                r = cur
-                reverse(lp.next,r)
-                lp.next = r
-                lp = cur
-                m += 1
-            cur = cur.next
-            i += 1
-        #if break, cur is none and we need to check
-        #lp still last in last pos
-        lp.next = cur
+                cur.next = None
+                reverse(l,cur)
+                m+=1
+                lp.next = cur
+                lp=l
+                l = nxt
+            i+=1
+            cur = nxt
+        # if 最后一组 不是整数k结束的 还要记得接回去
+        lp.next = l
         return dummy.next
             
 
 
 '''linkedlist模版二：反转类=改变箭头的方向。（206、92、24、25）
-核心：找到要反转的那一段[l,r]，标出它的前一个lp和后一个rn，先把这些节点存好，中间用最基础的反转，最后把两头接回去。'''
+核心：找到要反转的那一段[l,r]，标出它的前一个lp和后一个rn，先把这些节点存好，中间用最基础的反转，最后把两头接回去。
 
 class Solution:
     def reverseKGroup(self, head, k):
@@ -91,3 +100,4 @@ class Solution:
             # ============ 第 6 步：跳到下一组 ============
             # l 现在是这一组的尾巴，正好就是下一组的前一个
             lp = l
+'''
